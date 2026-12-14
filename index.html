@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Le Petit Bistro — Fine dining with seasonal ingredients. Reserve your table online." />
+  <title>Le Petit Bistro | Fine Dining &amp; Table Reservations</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="light">
+
+  <!-- ============ PRELOADER ============ -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-inner">
+      <div class="loader"></div>
+      <p class="loader-text">Le Petit Bistro</p>
+    </div>
+  </div>
+
+  <!-- ============ STICKY NAVIGATION ============ -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container">
+      <a href="#home" class="logo">Le Petit Bistro</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#reservation" class="nav-link">Reserve</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="#reservation" class="btn btn-outline nav-book">Book a Table</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content reveal">
+      <span class="hero-badge reveal">Now Open for Dinner Service</span>
+      <h1 class="hero-title reveal">Savor the<br /><span class="highlight">Art of Fine Dining</span></h1>
+      <p class="hero-sub reveal">Seasonal ingredients, elegant presentation, and warm hospitality in the heart of the city.</p>
+      <div class="hero-cta reveal">
+        <a href="#reservation" class="btn btn-primary btn-lg">Book a Table</a>
+        <a href="#menu" class="btn btn-outline btn-lg">Explore Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED DISHES ============ -->
+  <section class="section featured" id="featured">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Featured Dishes</h2>
+        <p>Chef&rsquo;s specials crafted with the finest seasonal produce.</p>
+      </div>
+      <div class="featured-grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="section alt-bg" id="menu">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Our Menu</h2>
+        <p>Explore our seasonal offerings by category.</p>
+      </div>
+
+      <!-- Category filters -->
+      <div class="menu-filters reveal" id="menuFilters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="starters">Starters</button>
+        <button class="filter-btn" data-category="main">Main Course</button>
+        <button class="filter-btn" data-category="desserts">Desserts</button>
+        <button class="filter-btn" data-category="beverages">Beverages</button>
+        <button class="filter-btn" data-category="special">Chef&rsquo;s Specials</button>
+      </div>
+
+      <!-- Search -->
+      <div class="menu-search reveal">
+        <input type="search" id="menuSearch" placeholder="Search dishes&hellip;" />
+      </div>
+
+      <p class="menu-count reveal" id="menuCount"></p>
+
+      <!-- Menu grid -->
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ RESERVATION ============ -->
+  <section class="section" id="reservation">
+    <div class="container">
+      <div class="reservation-wrapper reveal">
+        <div class="reservation-info">
+          <h2>Reserve Your Table</h2>
+          <p>Choose your preferred date, time, and party size. We&rsquo;ll confirm availability in real time.</p>
+          <div class="contact-quick">
+            <div class="quick-item">
+              <strong>Phone</strong>
+              <span>+1 (555) 123-4567</span>
+            </div>
+            <div class="quick-item">
+              <strong>Email</strong>
+              <span>reservations@lepetitbistro.com</span>
+            </div>
+            <div class="quick-item">
+              <strong>Address</strong>
+              <span>123 Gourmet Avenue</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="reservation-form" id="reservationForm" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="resName">Full Name <span class="required">*</span></label>
+              <input type="text" id="resName" placeholder="John Doe" />
+              <small class="error-msg" id="errResName"></small>
+            </div>
+            <div class="field">
+              <label for="resEmail">Email <span class="required">*</span></label>
+              <input type="email" id="resEmail" placeholder="john@example.com" />
+              <small class="error-msg" id="errResEmail"></small>
+            </div>
+            <div class="field">
+              <label for="resPhone">Phone <span class="required">*</span></label>
+              <input type="tel" id="resPhone" placeholder="+1 (555) 000-0000" />
+              <small class="error-msg" id="errResPhone"></small>
+            </div>
+            <div class="field">
+              <label for="resDate">Date <span class="required">*</span></label>
+              <input type="date" id="resDate" />
+              <small class="error-msg" id="errResDate"></small>
+            </div>
+            <div class="field">
+              <label for="resTime">Time <span class="required">*</span></label>
+              <select id="resTime">
+                <option value="">Select time</option>
+              </select>
+              <small class="error-msg" id="errResTime"></small>
+            </div>
+            <div class="field">
+              <label for="resGuests">Guests <span class="required">*</span></label>
+              <select id="resGuests">
+                <option value="1">1 guest</option>
+                <option value="2">2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+                <option value="6">6 guests</option>
+                <option value="8">8 guests</option>
+                <option value="10">10 guests</option>
+                <option value="12">12 guests</option>
+              </select>
+              <small class="error-msg" id="errResGuests"></small>
+            </div>
+            <div class="field full">
+              <label for="resSpecial">Special Requests</label>
+              <textarea id="resSpecial" rows="3" placeholder="Dietary restrictions, celebration, seating preference&hellip;"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="resSubmitBtn">Check Availability &amp; Reserve</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section alt-bg" id="about">
+    <div class="container about-grid reveal">
+      <div class="about-text">
+        <h2>Our Story</h2>
+        <p>Founded in 2015, Le Petit Bistro began as a small neighborhood eatery with a simple mission: to bring authentic, seasonal French-inspired cuisine to our community. Every dish is crafted with care, using locally sourced ingredients and time-honored techniques.</p>
+        <p>From our hand-selected wine list to our warm, inviting dining room, every detail is designed to make your visit memorable.</p>
+        <div class="about-highlights">
+          <div class="highlight"><strong>12+</strong><span>Years of service</span></div>
+          <div class="highlight"><strong>50+</strong><span>Seasonal dishes</span></div>
+          <div class="highlight"><strong>98%</strong><span>Guest satisfaction</span></div>
+        </div>
+      </div>
+      <div class="about-image">
+        <div class="about-img-placeholder"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Guest Reviews</h2>
+        <p>What our diners are saying.</p>
+      </div>
+      <div class="testimonial-grid" id="testimonialGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section alt-bg" id="contact">
+    <div class="container">
+      <div class="contact-grid reveal">
+        <div class="contact-info">
+          <h2>Visit Us</h2>
+          <p>We&rsquo;d love to welcome you. Find us in the heart of the culinary district.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <strong>Address</strong>
+              <span>123 Gourmet Avenue<br />Culinary City, CC 12345</span>
+            </div>
+            <div class="contact-item">
+              <strong>Phone</strong>
+              <span>+1 (555) 123-4567</span>
+            </div>
+            <div class="contact-item">
+              <strong>Email</strong>
+              <span>hello@lepetitbistro.com</span>
+            </div>
+            <div class="contact-item">
+              <strong>Hours</strong>
+              <span>Tue–Sat: 12:00 PM – 10:00 PM<br />Sun: 12:00 PM – 9:00 PM<br />Monday: Closed</span>
+            </div>
+          </div>
+          <div class="socials">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <h2>Send a Message</h2>
+          <div class="form-row">
+            <div class="field">
+              <label>Name <span class="required">*</span></label>
+              <input type="text" id="ctName" placeholder="Your name" />
+              <small class="error-msg" id="errCtName"></small>
+            </div>
+            <div class="field">
+              <label>Email <span class="required">*</span></label>
+              <input type="email" id="ctEmail" placeholder="you@example.com" />
+              <small class="error-msg" id="errCtEmail"></small>
+            </div>
+          </div>
+          <div class="field full">
+            <label>Message <span class="required">*</span></label>
+            <textarea id="ctMessage" rows="4" placeholder="How can we help?"></textarea>
+            <small class="error-msg" id="errCtMessage"></small>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <a href="#home" class="footer-logo">Le Petit Bistro</a>
+        <p>Fine dining with seasonal ingredients and warm hospitality.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#home">Home</a>
+          <a href="#menu">Menu</a>
+          <a href="#reservation">Reservations</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <form id="newsletterForm" novalidate>
+            <input type="email" id="newsletterEmail" placeholder="Your email" />
+            <button type="submit" class="btn btn-outline">Subscribe</button>
+          </form>
+          <small class="error-msg" id="newsletterMsg"></small>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Le Petit Bistro. All rights reserved.</p>
+        <p><a href="#admin">Admin Dashboard</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ TOASTS ============ -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ============ BOOKING CONFIRMATION MODAL ============ -->
+  <div class="modal-backdrop hidden" id="bookingModal" role="dialog" aria-modal="true">
+    <div class="modal-card booking-modal">
+      <button class="modal-close" id="bookingCloseBtn" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-body">
+        <h2 id="bookingTitle">Reservation Confirmed!</h2>
+        <div class="booking-details">
+          <p><strong>Reservation ID:</strong> <span id="bookingId">—</span></p>
+          <p><strong>Name:</strong> <span id="bookingName">—</span></p>
+          <p><strong>Date:</strong> <span id="bookingDate">—</span></p>
+          <p><strong>Time:</strong> <span id="bookingTime">—</span></p>
+          <p><strong>Guests:</strong> <span id="bookingGuests">—</span></p>
+          <p><strong>Table:</strong> <span id="bookingTable">—</span></p>
+          <p><strong>Status:</strong> <span id="bookingStatus">—</span></p>
+        </div>
+        <div class="booking-actions">
+          <button class="btn btn-outline" id="bookingCancelBtn">Cancel Reservation</button>
+          <button class="btn btn-primary" id="bookingDoneBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ADMIN DASHBOARD (embedded, hidden by default) ============ -->
+  <div class="admin-dashboard hidden" id="adminDashboard">
+    <div class="admin-header">
+      <div class="admin-brand">Le Petit Bistro <span>Admin</span></div>
+      <button class="btn btn-primary" id="adminLogoutBtn">Logout</button>
+    </div>
+
+    <div class="admin-container">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar">
+        <nav class="admin-nav">
+          <button class="admin-nav-item active" data-section="dashboard">Dashboard</button>
+          <button class="admin-nav-item" data-section="reservations">Reservations</button>
+          <button class="admin-nav-item" data-section="tables">Tables</button>
+          <button class="admin-nav-item" data-section="timeslots">Time Slots</button>
+          <button class="admin-nav-item" data-section="settings">Settings</button>
+        </nav>
+      </aside>
+
+      <!-- Main content -->
+      <main class="admin-main">
+        <!-- Dashboard -->
+        <section class="admin-section active" id="adminDashboardSection">
+          <h2>Dashboard</h2>
+          <div class="admin-stats">
+            <div class="stat-card"><h3 id="statTotal">0</h3><p>Total Reservations</p></div>
+            <div class="stat-card"><h3 id="statToday">0</h3><p>Today&rsquo;s Bookings</p></div>
+            <div class="stat-card"><h3 id="statPending">0</h3><p>Pending</p></div>
+            <div class="stat-card"><h3 id="statAvailable">0</h3><p>Available Tables</p></div>
+          </div>
+          <div class="admin-recent">
+            <h3>Recent Reservations</h3>
+            <table class="admin-table">
+              <thead><tr><th>ID</th><th>Guest</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+              <tbody id="adminRecentBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Reservations -->
+        <section class="admin-section hidden" id="adminReservationsSection">
+          <div class="admin-section-header">
+            <h2>All Reservations</h2>
+            <div class="admin-search-filters">
+              <input type="text" id="adminResSearch" placeholder="Search by name, email, or ID" />
+              <select id="adminResStatusFilter">
+                <option value="">All Statuses</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="pending">Pending</option>
+                <option value="cancelled">Cancelled</option>
+                <option value="rejected">Rejected</option>
+                <option value="completed">Completed</option>
+              </select>
+              <input type="date" id="adminResDateFilter" />
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Reservation ID</th>
+                  <th>Guest Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Guests</th>
+                  <th>Table</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminReservationsBody"></tbody>
+            </table>
+          </div>
+          <div id="adminResPagination" class="admin-pagination"></div>
+        </section>
+
+        <!-- Tables -->
+        <section class="admin-section hidden" id="adminTablesSection">
+          <div class="admin-section-header">
+            <h2>Table Management</h2>
+            <button class="btn btn-primary" id="adminAddTableBtn">Add Table</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Table #</th><th>Capacity</th><th>Status</th><th>Description</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="adminTablesBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Time Slots -->
+        <section class="admin-section hidden" id="adminTimeSlotsSection">
+          <div class="admin-section-header">
+            <h2>Time Slots</h2>
+            <button class="btn btn-primary" id="adminAddSlotBtn">Add Time Slot</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Start</th><th>End</th><th>Active</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="adminTimeSlotsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="admin-section hidden" id="adminSettingsSection">
+          <h2>Restaurant Settings</h2>
+          <form id="adminSettingsForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label>Opening Time</label>
+                <input type="time" id="settingOpen" />
+              </div>
+              <div class="field">
+                <label>Closing Time</label>
+                <input type="time" id="settingClose" />
+              </div>
+              <div class="field">
+                <label>Reservation Duration (minutes)</label>
+                <input type="number" id="settingDuration" min="30" />
+              </div>
+              <div class="field">
+                <label>Max Party Size</label>
+                <input type="number" id="settingMaxParty" min="1" />
+              </div>
+              <div class="field">
+                <label>Advance Booking (days)</label>
+                <input type="number" id="settingAdvance" min="1" />
+              </div>
+              <div class="field">
+                <label>Min Advance (hours)</label>
+                <input type="number" id="settingMinAdvance" min="0" />
+              </div>
+              <div class="field">
+                <label>Buffer Between Bookings (minutes)</label>
+                <input type="number" id="settingBuffer" min="0" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ ADMIN LOGIN MODAL ============ -->
+  <div class="modal-backdrop hidden" id="adminLoginModal" role="dialog" aria-modal="true">
+    <div class="modal-card admin-login-modal">
+      <h2>Admin Login</h2>
+      <form id="adminLoginForm" novalidate>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="adminEmail" placeholder="admin@restaurant.com" />
+          <small class="error-msg" id="errAdminEmail"></small>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="adminPassword" placeholder="••••••••" />
+          <small class="error-msg" id="errAdminPassword"></small>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+      <p class="admin-login-hint">Default: admin@restaurant.com / admin123</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
